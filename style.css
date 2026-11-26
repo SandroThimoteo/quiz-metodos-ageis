@@ -81,6 +81,25 @@ body[data-materia="usabilidade"],
   --acento: #6fd3c5; --acento-suave: #12302d; --foco: #6fd3c5;
 }
 
+body[data-materia="ai"],
+.cartao-materia[data-materia="ai"] {
+  --acento: #6a2c70;
+  --acento-suave: #f1e4f2;
+  --foco: #8a3a92;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body[data-materia="ai"],
+  :root:not([data-theme="light"]) .cartao-materia[data-materia="ai"] {
+    --acento: #d9a2df;
+    --acento-suave: #2e1a31;
+    --foco: #d9a2df;
+  }
+}
+:root[data-theme="dark"] body[data-materia="ai"],
+:root[data-theme="dark"] .cartao-materia[data-materia="ai"] {
+  --acento: #d9a2df; --acento-suave: #2e1a31; --foco: #d9a2df;
+}
+
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -332,3 +351,16 @@ details.temas[open] { padding-bottom: 12px; }
   .secao, .questao { padding: 14px; }
   .aba { padding: 8px 12px; }
 }
+
+/* ---------- Código (Prova AI: Docker, CSS, Dart) ---------- */
+.secao code, .enunciado code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em;
+  background: var(--superficie-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere;
+}
+.secao pre {
+  background: var(--superficie-2); border: 1px solid var(--borda); border-radius: 8px;
+  padding: 10px 12px; overflow-x: auto; font-size: .85rem; line-height: 1.5;
+}
+.secao pre code { background: none; padding: 0; overflow-wrap: normal; }
+/* Enunciados com código mantêm as quebras de linha e o recuo */
+.enunciado { white-space: pre-wrap; }

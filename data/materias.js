@@ -19,6 +19,17 @@ window.MATERIAS = {
     descricao: 'ISO 9241-11, heurísticas de Nielsen, Norman, cores, WCAG, telas, WIMP, affordances e semiótica.',
     fonte: '"REVISÃO – GABARITO" (55 questões, Profª Drª Alessandra Preto Bittante), N1.',
     prefixo: 'qpu'
+  },
+  ai: {
+    id: 'ai',
+    titulo: 'Prova AI (Avaliação Integrada)',
+    curto: 'Prova AI',
+    professor: 'ADS 4º BN · 4 matérias',
+    prova: 'AI',
+    descricao: 'Virtualização, Métodos Ágeis, Usabilidade e Mobile (Flutter/Dart): 10 questões de cada matéria, como na prova.',
+    fonte: '"Resumão AI" e "Simulado AI" (ADS 4º BN, 2º sem/2026).',
+    prefixo: 'qai',
+    dissertativas: [] // o simulado só tem objetivas
   }
 };
 

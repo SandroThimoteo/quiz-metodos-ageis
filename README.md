@@ -6,6 +6,7 @@ Site estático de estudo para as provas de ADS (4º semestre, USCS). Na tela ini
 |---|---|---|
 | Métodos Ágeis de Desenvolvimento | "Conteúdos complementares de Métodos Ágeis" (Aula 05, Prof. Marcos Bussab) | Resumo em 8 blocos, 36 objetivas, 8 dissertativas |
 | Padrões de Usabilidade e Desenvolvimento de Interfaces (N1) | "REVISÃO – GABARITO" (55 questões, Profª Drª Alessandra Preto Bittante) | Resumo em 10 blocos, 55 objetivas, 15 dissertativas |
+| Prova AI (Avaliação Integrada) | "Resumão AI" e "Simulado AI" (ADS 4º BN, 2º sem/2026) | Resumo dividido nas 4 matérias (Virtualização, Métodos Ágeis, Usabilidade, Mobile) e as 40 objetivas do simulado, 10 por matéria (filtro 01 a 04) |
 
 Em cada matéria:
 
@@ -19,7 +20,7 @@ Só HTML, CSS e JavaScript puros: abre direto pelo `index.html` ou pelo GitHub P
 
 ## Links
 
-- `#ageis`, `#usabilidade`: abre o resumo da matéria.
+- `#ageis`, `#usabilidade`, `#ai`: abre o resumo da matéria.
 - `#usabilidade/objetivas`, `#ageis/dissertativas`: abre a aba da matéria.
 - `#u-peirce`, `#proj-premissa-risco`: abre o trecho do resumo (a matéria é descoberta pela âncora).
 
@@ -32,6 +33,7 @@ app.js                     renderização, navegação, pontuação e ordem das 
 data/materias.js           cadastro das matérias e função registrar()
 data/ageis/                resumo.js, objetivas.js, dissertativas.js
 data/usabilidade/          resumo.js, objetivas.js, dissertativas.js
+data/ai/                   resumo.js, objetivas.js (sem dissertativas: a aba fica escondida)
 .nojekyll
 ```
 

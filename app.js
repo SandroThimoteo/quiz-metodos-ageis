@@ -213,14 +213,15 @@
       const respondidas = Object.keys(X.respostas).length;
       const avaliadas = X.DISS.filter((d) => X.diss[d.id].av).length;
       const progresso = respondidas || avaliadas
-        ? `<p class="cm-progresso">Seu progresso: ${respondidas}/${X.OBJ.length} objetivas nesta visita · ${avaliadas}/${X.DISS.length} dissertativas avaliadas</p>`
+        ? `<p class="cm-progresso">Seu progresso: ${respondidas}/${X.OBJ.length} objetivas nesta visita` +
+          (X.DISS.length ? ` · ${avaliadas}/${X.DISS.length} dissertativas avaliadas` : '') + `</p>`
         : '';
       return `<a class="cartao-materia" href="#${M.id}" data-ir-materia="${M.id}" data-materia="${M.id}">
         ${M.prova ? `<span class="cm-prova">Prova ${esc(M.prova)}</span>` : ''}
         <h2>${esc(M.titulo)}</h2>
         <p class="cm-prof">${esc(M.professor)}</p>
         <p>${esc(M.descricao)}</p>
-        <p class="cm-numeros">Resumo em ${blocos} blocos · ${X.OBJ.length} objetivas · ${X.DISS.length} dissertativas</p>
+        <p class="cm-numeros">Resumo em ${blocos} blocos · ${X.OBJ.length} objetivas${X.DISS.length ? ` · ${X.DISS.length} dissertativas` : ''}</p>
         ${progresso}
         <span class="cm-entrar">Estudar ${esc(M.curto)} →</span>
       </a>`;
@@ -237,7 +238,9 @@
       document.body.dataset.materia = M.id;
       $('#sobretitulo').textContent = 'ADS · USCS · ' + M.professor + (M.prova ? ' · Prova ' + M.prova : '');
       $('#titulo').textContent = M.titulo;
-      $('#subtitulo').textContent = `Resumo, ${C.OBJ.length} questões objetivas e ${C.DISS.length} dissertativas.`;
+      $('#subtitulo').textContent = C.DISS.length
+        ? `Resumo, ${C.OBJ.length} questões objetivas e ${C.DISS.length} dissertativas.`
+        : `Resumo e ${C.OBJ.length} questões objetivas.`;
       $('#rodape').textContent = 'Fonte: ' + M.fonte;
       document.title = M.curto + ' · Quiz de Estudos';
       trocar.hidden = false;
@@ -289,7 +292,9 @@
 
   // ---------- Abas ----------
   function mostrarAba(nome, opcoes = {}) {
+    if (nome === 'dissertativas' && !C.DISS.length) nome = 'objetivas'; // matéria sem dissertativas
     G.aba = nome;
+    $('#aba-dissertativas').hidden = !C.DISS.length;
     $('#topo-fixo').hidden = false;
     $$('.aba').forEach((b) => {
       const ativa = b.dataset.aba === nome;
@@ -314,7 +319,7 @@
   });
   $('.abas').addEventListener('keydown', (e) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-    const abas = $$('.aba');
+    const abas = $$('.aba').filter((b) => !b.hidden);
     let i = abas.indexOf(document.activeElement);
     if (i < 0) return;
     if (e.key === 'ArrowLeft') i = (i - 1 + abas.length) % abas.length;
